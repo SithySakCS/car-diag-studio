@@ -1,0 +1,18 @@
+{
+  "profile_name": "toyota_prius_2023_example",
+  "description": "Starter profile for 2023+ Prius XLE with standard OBD-II + simulated RE signals. Replace simulated IDs with verified opendbc / discovered DIDs.",
+  "expected_ecus": [
+    {"tx_id": "0x7E0", "rx_id": "0x7E8", "name": "Engine / ECM"},
+    {"tx_id": "0x7E2", "rx_id": "0x7EA", "name": "Hybrid / Power Management"},
+    {"tx_id": "0x7B0", "rx_id": "0x7B8", "name": "ABS / VSC / Skid Control"},
+    {"tx_id": "0x7A1", "rx_id": "0x7A9", "name": "Electric Power Steering (EPS)"},
+    {"tx_id": "0x780", "rx_id": "0x788", "name": "SRS Airbag Control"},
+    {"tx_id": "0x7C0", "rx_id": "0x7C8", "name": "Combination Meter"},
+    {"tx_id": "0x750", "rx_id": "0x758", "name": "Body / BSM Gateway"}
+  ],
+  "simulated_can_signals": [
+    {"can_id": "0x025", "name": "STEER_ANGLE_RAW", "byte_start": 0, "length_bytes": 2, "scale": 1.0, "offset": -2048.0, "unit": "counts", "simulated": true},
+    {"can_id": "0x224", "name": "BRAKE_PRESSURE_RAW", "byte_start": 4, "length_bytes": 1, "scale": 1.0, "offset": 0.0, "unit": "counts", "simulated": true},
+    {"can_id": "0x399", "name": "ACCEL_PEDAL_RAW", "byte_start": 5, "length_bytes": 1, "scale": 1.0, "offset": 0.0, "unit": "counts", "simulated": true}
+  ]
+}

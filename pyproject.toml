@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "car-diag-studio"
+version = "0.1.0"
+description = "MacBook-first Vehicle Diagnostic, Pre-Purchase Inspection, and CAN/UDS Reverse-Engineering Studio"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+hardware = [
+    "pyserial>=3.5",
+    "python-can>=4.4.0",
+    "cantools>=39.4.0",
+    "udsoncan>=1.23.0",
+    "can-isotp>=2.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+car-diag = "car_diag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+car_diag = ["web/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

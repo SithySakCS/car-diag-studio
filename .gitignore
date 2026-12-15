@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+dist/
+build/
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local logs, drive recordings & user profiles
+data/
+*.sqlite
+*.db
+*.csv
+*.asc
+*.blf
+*.log
+
+# macOS / IDEs
+.DS_Store
+.vscode/
+.idea/
