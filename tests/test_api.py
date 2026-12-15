@@ -23,9 +23,13 @@ def test_api_end_to_end(tmp_path: Path):
 
     diff_data = client.get("/api/re/action-diff?action=steer_left").json()
     assert diff_data["diffs"][0]["arbitration_id"] == "0x025"
+    assert "Steering Wheel Angle" in diff_data["diffs"][0]["friendly_name"]
+    assert len(diff_data["diffs"][0]["action_bytes"]) == 8
 
     did_data = client.get("/api/re/probe-dids?tx_id=0x7E2&start_did=4096&end_did=4100").json()
-    assert any(d["did"] == "0x1001" for d in did_data["discovered"])
+    match = next(d for d in did_data["discovered"] if d["did"] == "0x1001")
+    assert "Hybrid Inverter Temperature" in match["friendly_label"]
+    assert "°C" in match["friendly_value"]
 
     hist = client.get("/api/history").json()
     assert len(hist["items"]) == 1

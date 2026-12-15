@@ -8,23 +8,24 @@
     :root {
       --bg: #0b1020;
       --panel: #131a2e;
-      --border: #232f4f;
-      --text: #e6ecff;
-      --muted: #93a3c8;
+      --panel-2: #18223d;
+      --border: #253358;
+      --text: #eef3ff;
+      --muted: #9eb0d6;
       --pass: #22c55e;
       --warn: #f59e0b;
       --fail: #ef4444;
       --accent: #38bdf8;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
     header {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       padding: 16px 24px; border-bottom: 1px solid var(--border); background: #0f1528;
     }
     .brand { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
     .safety-pill {
-      font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.74rem; padding: 4px 10px; border-radius: 999px;
       background: rgba(34, 197, 94, 0.15); color: var(--pass); border: 1px solid rgba(34, 197, 94, 0.4);
     }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -34,20 +35,45 @@
     }
     button.primary { background: #0284c7; border-color: #38bdf8; cursor: pointer; font-weight: 600; }
     button:hover { opacity: 0.92; cursor: pointer; }
-    main { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
+    main { max-width: 1200px; margin: 22px auto; padding: 0 20px 40px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab { background: var(--panel); border: 1px solid var(--border); padding: 9px 16px; border-radius: 8px; cursor: pointer; }
-    .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 600; background: var(--panel-2); }
     .section { display: none; }
     .section.active { display: block; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .card h3 { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .metric { font-size: 1.5rem; font-weight: 700; }
+    .card h3 { margin: 0 0 8px 0; font-size: 0.86rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric { font-size: 1.45rem; font-weight: 700; }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
     .PASS { background: rgba(34, 197, 94, 0.18); color: var(--pass); }
     .WARNING { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
     .RED_FLAG { background: rgba(239, 68, 68, 0.18); color: var(--fail); }
+    .verdict-banner {
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .verdict-banner.PASS { background: rgba(34, 197, 94, 0.10); border-color: rgba(34, 197, 94, 0.35); color: var(--text); }
+    .verdict-banner.WARNING { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.35); color: var(--text); }
+    .verdict-banner.RED_FLAG { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4); color: var(--text); }
+    .info-box {
+      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.92rem;
+    }
+    .byte-strip { display: grid; grid-template-columns: repeat(8, minmax(46px, 1fr)); gap: 6px; margin-top: 10px; }
+    .byte-box {
+      background: #0d1426; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 4px; text-align: center;
+    }
+    .byte-box.changed {
+      background: rgba(56, 189, 248, 0.16); border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+    .byte-slot { font-size: 0.68rem; color: var(--muted); }
+    .byte-val { font-size: 0.88rem; font-weight: 700; margin: 2px 0; }
+    .byte-hex { font-size: 0.7rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .diff-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
     th { color: var(--muted); font-weight: 600; }
@@ -59,82 +85,90 @@
   <header>
     <div class="brand">
       Car Diag Studio
-      <span class="safety-pill">READ-ONLY + SPEED INTERLOCK</span>
+      <span class="safety-pill">SAFE READ-ONLY MODE</span>
     </div>
     <div class="controls">
       <select id="scenarioSelect"></select>
       <input id="expectedVin" placeholder="Expected VIN (optional)" />
-      <button class="primary" onclick="runInspect(false, false)">Run Inspection</button>
-      <button onclick="runInspect(true, true)">Save Day-1 Baseline</button>
+      <button class="primary" onclick="runInspect(false, false)">Run Checkup</button>
+      <button onclick="runInspect(true, true)">Save Healthy Baseline</button>
     </div>
   </header>
 
   <main>
     <div class="tabs">
-      <div class="tab active" onclick="switchTab('inspect', this)">Pre-Purchase &amp; ECUs</div>
-      <div class="tab" onclick="switchTab('drive', this)">Guided Test Drive</div>
-      <div class="tab" onclick="switchTab('re', this)">Reverse-Engineering Lab</div>
-      <div class="tab" onclick="switchTab('history', this)">Checkup History</div>
+      <div class="tab active" onclick="switchTab('inspect', this)">1. Pre-Purchase Checkup</div>
+      <div class="tab" onclick="switchTab('drive', this)">2. Test-Drive Check</div>
+      <div class="tab" onclick="switchTab('re', this)">3. Signal Detective (Easy RE)</div>
+      <div class="tab" onclick="switchTab('history', this)">4. Saved History</div>
     </div>
 
     <div id="tab-inspect" class="section active">
+      <div id="verdictBanner"></div>
       <div class="grid" id="summaryCards"></div>
       <div class="card" style="margin-bottom: 16px;">
-        <h3>Diagnostic Findings</h3>
-        <div id="findingsList" class="muted">Click "Run Inspection" to scan.</div>
+        <h3>What We Found (Plain English)</h3>
+        <div id="findingsList" class="muted">Click "Run Checkup" to scan the car.</div>
       </div>
       <div class="grid">
         <div class="card">
-          <h3>Fault Codes (DTCs)</h3>
+          <h3>Warning / Error Codes</h3>
           <div id="dtcTable"></div>
         </div>
         <div class="card">
-          <h3>ECU Topology</h3>
+          <h3>Car Computers Responding</h3>
           <div id="ecuTable"></div>
         </div>
       </div>
     </div>
 
     <div id="tab-drive" class="section">
+      <div class="info-box">
+        <strong>How the Test-Drive Check works:</strong> While you drive normally, the app checks whether the steering wheel stays straight, all 4 wheels spin evenly, the hybrid cooling stays safe under load, and whether any new hidden errors appear after driving.
+      </div>
       <div class="card" style="margin-bottom: 16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h3>Guided 4-Stage Test Drive</h3>
-            <div class="muted">Idle -> Straight Cruise (Alignment &amp; 4-Wheel Speeds) -> Load/Regen (Thermal) -> Post-Drive Rescan</div>
+            <h3>Simulated 4-Stage Test Drive</h3>
+            <div class="muted">Parked Idle -> Straight Cruise -> Hard Accel &amp; Braking -> Final Rescan</div>
           </div>
-          <button class="primary" onclick="runTestDrive()">Run Test-Drive Analysis</button>
+          <button class="primary" onclick="runTestDrive()">Run Test-Drive Check</button>
         </div>
       </div>
       <div id="driveOutput"></div>
     </div>
 
     <div id="tab-re" class="section">
-      <div class="grid">
+      <div class="info-box">
+        <strong>No mechanic or coding knowledge needed:</strong> Cars don’t label every hidden sensor. Here you can press one control (like the brake pedal) and let the app highlight <strong>which exact number box changed</strong>—or read hidden numbers stored inside the car’s computers while parked.
+      </div>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
         <div class="card">
-          <h3>CAN Action-Diff Finder</h3>
-          <p class="muted">Record baseline CAN frames, trigger an action, and rank exact changing bytes.</p>
+          <h3>Step A: Signal Detective ("Press &amp; Find")</h3>
+          <p class="muted">Pick one action below. The app compares the car <em>before</em> vs. <em>during</em> that action and lights up the exact sensor slot that reacted.</p>
           <div class="controls" style="margin-bottom:12px;">
             <select id="reAction">
               <option value="brake_press">Press Brake Pedal</option>
               <option value="steer_left">Turn Steering Wheel Left</option>
-              <option value="ev_mode_toggle">Toggle EV Mode</option>
-              <option value="accel">Press Accelerator</option>
+              <option value="ev_mode_toggle">Press EV Mode Button</option>
+              <option value="accel">Press Gas Pedal</option>
             </select>
-            <button class="primary" onclick="runActionDiff()">Run Diff</button>
+            <button class="primary" onclick="runActionDiff()">Find What Changed</button>
           </div>
-          <div id="diffOutput"></div>
+          <div id="diffOutput" class="muted">Pick an action and click "Find What Changed".</div>
         </div>
+
         <div class="card">
-          <h3>Read-Only UDS 0x22 DID Prober</h3>
-          <p class="muted">Locked to Service 0x22 and disabled whenever vehicle speed &gt; 0 km/h.</p>
+          <h3>Step B: Hidden Computer Reader (Parked Only)</h3>
+          <p class="muted">Safely asks one car computer for hidden sensor slots (automatically disabled if the car is moving).</p>
           <div class="controls" style="margin-bottom:12px;">
             <select id="didEcu">
-              <option value="0x7E2">0x7E2 (Hybrid ECU)</option>
-              <option value="0x7E0">0x7E0 (Engine ECU)</option>
+              <option value="0x7E2">Hybrid Battery &amp; Inverter Computer</option>
+              <option value="0x7E0">Main Engine Computer</option>
             </select>
-            <button class="primary" onclick="runDidProbe()">Probe DIDs (0x1000-0x1010)</button>
+            <button class="primary" onclick="runDidProbe()">Scan Hidden Data</button>
           </div>
-          <div id="didOutput"></div>
+          <div id="didOutput" class="muted">Choose a computer and click "Scan Hidden Data".</div>
         </div>
       </div>
     </div>
@@ -142,7 +176,7 @@
     <div id="tab-history" class="section">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3>Saved Vehicle Checkups &amp; Baselines</h3>
+          <h3>Your Saved Car Checkups &amp; Day-1 Baselines</h3>
           <button onclick="loadHistory()">Refresh</button>
         </div>
         <div id="historyTable"></div>
@@ -151,6 +185,12 @@
   </main>
 
   <script>
+    const VERDICT_ADVICE = {
+      PASS: "No hidden codes or tampering clues found. Still get a mechanic's lift & wheel alignment check if the car was in a crash.",
+      WARNING: "Caution: one or more checks need a closer look (like a silent module, borderline 12V battery, or pending fault).",
+      RED_FLAG: "Stop & verify before buying: active/permanent faults, recently wiped codes, or VIN/wheel mismatches were detected."
+    };
+
     function switchTab(name, el) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -176,11 +216,37 @@
       const res = await fetch(url);
       const d = await res.json();
 
+      document.getElementById('verdictBanner').innerHTML = `
+        <div class="verdict-banner ${d.overall_status}">
+          <div>
+            <span class="badge ${d.overall_status}">${d.overall_status.replace('_', ' ')}</span>
+            <strong style="margin-left:10px;">${VERDICT_ADVICE[d.overall_status] || ''}</strong>
+          </div>
+          ${d.saved_id ? '<span class="badge PASS">Saved to History</span>' : ''}
+        </div>
+      `;
+
       document.getElementById('summaryCards').innerHTML = `
-        <div class="card"><h3>Overall Status</h3><div class="metric"><span class="badge ${d.overall_status}">${d.overall_status}</span></div></div>
-        <div class="card"><h3>Electronic VIN</h3><div class="metric mono" style="font-size:1.1rem">${d.vin_reported}</div></div>
-        <div class="card"><h3>Since DTCs Cleared</h3><div class="metric">${d.distance_since_cleared_km} km / ${d.warmups_since_cleared} warmups</div></div>
-        <div class="card"><h3>12V System</h3><div class="metric">${d.latest_telemetry.battery_12v_v} V</div></div>
+        <div class="card">
+          <h3>Overall Verdict</h3>
+          <div class="metric"><span class="badge ${d.overall_status}">${d.overall_status.replace('_', ' ')}</span></div>
+          <div class="sub">${d.dtcs.length} fault code(s) reported</div>
+        </div>
+        <div class="card">
+          <h3>Car Electronic VIN</h3>
+          <div class="metric mono" style="font-size:1.05rem">${d.vin_reported}</div>
+          <div class="sub">Compare with windshield &amp; door sticker</div>
+        </div>
+        <div class="card">
+          <h3>Miles Since Codes Reset</h3>
+          <div class="metric">${d.distance_since_cleared_km} km</div>
+          <div class="sub">${d.warmups_since_cleared} warm-up drives since last wipe</div>
+        </div>
+        <div class="card">
+          <h3>12V Battery / Charging</h3>
+          <div class="metric">${d.latest_telemetry.battery_12v_v} V</div>
+          <div class="sub">Healthy Ready-mode voltage: ~13.6-14.4 V</div>
+        </div>
       `;
 
       const baselineAlerts = (d.baseline_comparison && d.baseline_comparison.alerts || [])
@@ -188,20 +254,20 @@
 
       document.getElementById('findingsList').innerHTML = baselineAlerts + d.findings.map(f => `
         <div style="padding:10px 0; border-bottom:1px solid var(--border);">
-          <span class="badge ${f.severity}">${f.severity}</span>
-          <strong style="margin-left:8px;">[${f.category}] ${f.title}</strong>
+          <span class="badge ${f.severity}">${f.severity.replace('_', ' ')}</span>
+          <strong style="margin-left:8px;">${f.title}</strong>
           <div class="muted" style="margin-top:4px;">${f.detail}</div>
         </div>
       `).join('');
 
       document.getElementById('dtcTable').innerHTML = d.dtcs.length ? `
-        <table><tr><th>Code</th><th>Status</th><th>ECU</th><th>Description</th></tr>
+        <table><tr><th>Code</th><th>Type</th><th>Where</th><th>What It Means</th></tr>
         ${d.dtcs.map(c => `<tr><td class="mono">${c.code}</td><td>${c.status}</td><td>${c.ecu_name}</td><td>${c.description}</td></tr>`).join('')}
-        </table>` : '<div class="muted">No fault codes reported.</div>';
+        </table>` : '<div class="muted">No warning or hidden fault codes found.</div>';
 
       document.getElementById('ecuTable').innerHTML = `
-        <table><tr><th>Address</th><th>Module</th><th>Reply</th></tr>
-        ${d.ecus.map(e => `<tr><td class="mono">${e.tx_id}</td><td>${e.name}</td><td><span class="badge ${e.responded ? 'PASS' : 'RED_FLAG'}">${e.responded ? 'ONLINE' : 'SILENT'}</span></td></tr>`).join('')}
+        <table><tr><th>Computer</th><th>Status</th><th>Notes</th></tr>
+        ${d.ecus.map(e => `<tr><td>${e.name} <span class="muted mono">(${e.tx_id})</span></td><td><span class="badge ${e.responded ? 'PASS' : 'RED_FLAG'}">${e.responded ? 'OK' : 'NO REPLY'}</span></td><td class="muted">${e.notes || '-'}</td></tr>`).join('')}
         </table>`;
     }
 
@@ -210,18 +276,18 @@
       const d = await res.json();
       document.getElementById('driveOutput').innerHTML = `
         <div class="card" style="margin-bottom:14px;">
-          <h3>Test-Drive Verdict: <span class="badge ${d.overall_status}">${d.overall_status}</span></h3>
+          <h3>Test-Drive Result: <span class="badge ${d.overall_status}">${d.overall_status.replace('_', ' ')}</span></h3>
           ${d.findings.map(f => `
-            <div style="padding:8px 0; border-bottom:1px solid var(--border);">
-              <span class="badge ${f.severity}">${f.severity}</span>
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+              <span class="badge ${f.severity}">${f.severity.replace('_', ' ')}</span>
               <strong style="margin-left:8px;">${f.title}</strong>
               <div class="muted">${f.detail}</div>
             </div>`).join('')}
         </div>
         <div class="card">
-          <h3>Sampled Telemetry (${d.samples.length} points)</h3>
-          <table><tr><th>Speed</th><th>Inverter C</th><th>12V</th><th>Steer Deg</th><th>Wheels (FL/FR/RL/RR)</th></tr>
-          ${d.samples.map(s => `<tr><td>${s.speed_kmh}</td><td>${s.inverter_temp_c ?? '-'}</td><td>${s.battery_12v_v}</td><td>${s.steering_angle_deg}</td><td class="mono">${s.wheel_speeds_kmh.join(' / ')}</td></tr>`).join('')}
+          <h3>Recorded Drive Readings (${d.samples.length} snapshots)</h3>
+          <table><tr><th>Speed (km/h)</th><th>Hybrid Inverter Temp</th><th>12V Battery</th><th>Steering Angle</th><th>4 Wheels (FL / FR / RL / RR)</th></tr>
+          ${d.samples.map(s => `<tr><td>${s.speed_kmh}</td><td>${s.inverter_temp_c ?? '-'} °C</td><td>${s.battery_12v_v} V</td><td>${s.steering_angle_deg}°</td><td class="mono">${s.wheel_speeds_kmh.join(' / ')}</td></tr>`).join('')}
           </table>
         </div>`;
     }
@@ -230,10 +296,37 @@
       const action = document.getElementById('reAction').value;
       const res = await fetch('/api/re/action-diff?action=' + encodeURIComponent(action));
       const d = await res.json();
-      document.getElementById('diffOutput').innerHTML = d.diffs.length ? `
-        <table><tr><th>CAN ID</th><th>Changed Bytes</th><th>Before</th><th>During Action</th></tr>
-        ${d.diffs.map(x => `<tr><td class="mono">${x.arbitration_id}</td><td class="mono">[${x.changed_bytes.join(', ')}]</td><td class="mono">${x.baseline_hex}</td><td class="mono">${x.action_hex}</td></tr>`).join('')}
-        </table>` : '<div class="muted">No bytes changed.</div>';
+      if (!d.diffs.length) {
+        document.getElementById('diffOutput').innerHTML = '<div class="muted">No sensor numbers changed for this action.</div>';
+        return;
+      }
+      document.getElementById('diffOutput').innerHTML = d.diffs.map(x => {
+        const beforeBytes = x.baseline_bytes || [];
+        const afterBytes = x.action_bytes || [];
+        const boxes = afterBytes.map((val, idx) => {
+          const isChanged = x.changed_bytes.includes(idx);
+          const beforeVal = beforeBytes[idx] ?? 0;
+          const label = isChanged ? `${beforeVal} -> ${val}` : `${val}`;
+          const hexText = isChanged
+            ? `${beforeVal.toString(16).padStart(2, '0').toUpperCase()} -> ${val.toString(16).padStart(2, '0').toUpperCase()}`
+            : val.toString(16).padStart(2, '0').toUpperCase();
+          return `
+            <div class="byte-box ${isChanged ? 'changed' : ''}">
+              <div class="byte-slot">Slot ${idx}</div>
+              <div class="byte-val">${label}</div>
+              <div class="byte-hex">0x${hexText}</div>
+            </div>`;
+        }).join('');
+        return `
+          <div class="diff-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong>${x.friendly_name}</strong>
+              <span class="badge PASS">ID ${x.arbitration_id} · Slot ${x.changed_bytes.join(', ')}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">${x.friendly_explain}</div>
+            <div class="byte-strip">${boxes}</div>
+          </div>`;
+      }).join('');
     }
 
     async function runDidProbe() {
@@ -241,9 +334,14 @@
       const res = await fetch(`/api/re/probe-dids?tx_id=${encodeURIComponent(tx)}&start_did=4096&end_did=4112`);
       const d = await res.json();
       document.getElementById('didOutput').innerHTML = `
-        <div class="muted" style="margin-bottom:8px;">Scanned ${d.scanned_count} DIDs on ${d.tx_id}:</div>
-        <table><tr><th>DID</th><th>Len</th><th>Hex</th><th>ASCII</th></tr>
-        ${d.discovered.map(x => `<tr><td class="mono">${x.did}</td><td>${x.length}</td><td class="mono">${x.raw_hex}</td><td class="mono">${x.ascii_preview}</td></tr>`).join('')}
+        <div class="muted" style="margin-bottom:8px;">Safely checked ${d.scanned_count} hidden data slots while parked — found ${d.discovered.length}:</div>
+        <table><tr><th>What It Is</th><th>Readable Value</th><th>Slot ID</th></tr>
+        ${d.discovered.map(x => `
+          <tr>
+            <td><strong>${x.friendly_label}</strong></td>
+            <td>${x.friendly_value}</td>
+            <td class="mono muted">${x.did}</td>
+          </tr>`).join('')}
         </table>`;
     }
 
@@ -251,9 +349,9 @@
       const res = await fetch('/api/history');
       const d = await res.json();
       document.getElementById('historyTable').innerHTML = d.items.length ? `
-        <table><tr><th>VIN</th><th>Vehicle</th><th>Status</th><th>12V</th><th>LTFT %</th><th>DTCs</th><th>Baseline</th></tr>
-        ${d.items.map(i => `<tr><td class="mono">${i.vin}</td><td>${i.vehicle_label}</td><td><span class="badge ${i.overall_status}">${i.overall_status}</span></td><td>${i.battery_12v_v}V</td><td>${i.long_fuel_trim_pct}%</td><td>${i.dtc_count}</td><td>${i.is_baseline ? 'YES' : '-'}</td></tr>`).join('')}
-        </table>` : '<div class="muted">No saved inspections yet. Click "Save Day-1 Baseline" above to store one.</div>';
+        <table><tr><th>VIN</th><th>Vehicle</th><th>Verdict</th><th>12V</th><th>Fuel Trim</th><th>Codes</th><th>Baseline</th></tr>
+        ${d.items.map(i => `<tr><td class="mono">${i.vin}</td><td>${i.vehicle_label}</td><td><span class="badge ${i.overall_status}">${i.overall_status.replace('_', ' ')}</span></td><td>${i.battery_12v_v}V</td><td>${i.long_fuel_trim_pct}%</td><td>${i.dtc_count}</td><td>${i.is_baseline ? 'YES' : '-'}</td></tr>`).join('')}
+        </table>` : '<div class="muted">No saved checkups yet. Click "Save Healthy Baseline" at the top right to save your first car checkup.</div>';
     }
 
     loadScenarios().then(() => runInspect(false, false));
